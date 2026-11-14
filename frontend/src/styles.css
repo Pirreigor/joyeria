@@ -26,31 +26,43 @@ body {
   padding: 0 0 48px;
 }
 
+/* Imita la pagina de error por defecto de un servidor web (sin estilos de la marca). */
 .maintenancePage {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  text-align: center;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: auto;
+  margin: 0;
+  padding: 8px;
+  background: #fff;
+  color: #000;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 16px;
+  text-align: left;
 }
 
-.maintenanceCard {
-  max-width: 420px;
+.maintenancePage h1 {
+  font-family: "Times New Roman", Times, serif;
+  font-size: 2em;
+  font-weight: bold;
+  letter-spacing: normal;
+  text-transform: none;
+  margin: 0.67em 0;
+  color: #000;
 }
 
-.maintenanceLogo {
-  max-width: 140px;
-  margin: 0 auto 24px;
-  display: block;
+.maintenancePage p {
+  margin: 1em 0;
 }
 
-.maintenanceCard h1 {
-  margin-bottom: 12px;
+.maintenancePage hr {
+  border: 0;
+  border-top: 1px solid #888;
+  margin: 0.5em 0;
 }
 
-.maintenanceCard p {
-  color: rgba(34, 29, 25, 0.7);
-  line-height: 1.5;
+.maintenancePage address {
+  font-style: italic;
 }
 
 h1,

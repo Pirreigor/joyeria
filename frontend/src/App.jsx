@@ -563,6 +563,7 @@ export default function App() {
         if (settingsData.settings?.mantenimiento) {
           if (mounted) {
             setMaintenanceMode(true);
+            document.title = "404 Not Found";
           }
           return;
         }
@@ -933,12 +934,12 @@ export default function App() {
 
   if (maintenanceMode) {
     return (
-      <div className="page maintenancePage">
-        <div className="maintenanceCard">
-          {settings.logoUrl && <img src={cdnImg(settings.logoUrl, 150)} alt={settings.brandName} className="maintenanceLogo" />}
-          <h1>Estamos en mantenimiento</h1>
-          <p>Estamos haciendo algunos ajustes. Volvemos enseguida — gracias por tu paciencia.</p>
-        </div>
+      // Se muestra como un error generico de servidor para no revelar que el sitio esta en mantenimiento.
+      <div className="maintenancePage">
+        <h1>Not Found</h1>
+        <p>The requested URL was not found on this server.</p>
+        <hr />
+        <address>Server at {window.location.hostname} Port {window.location.port || (window.location.protocol === "https:" ? 443 : 80)}</address>
       </div>
     );
   }
